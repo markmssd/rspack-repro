@@ -28,6 +28,14 @@ const config = {
   },
   experiments: {
     css: true,
+    cache: {
+      type: 'persistent',
+      buildDependencies: [__dirname], // <-- added "__dirname"
+      storage: {
+          type: 'filesystem',
+          directory: path.resolve('node_modules/.cache/rspack'),
+      },
+    },
   },
 };
 
